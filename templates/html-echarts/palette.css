@@ -1,0 +1,205 @@
+/* ============================================================
+   デジタル庁デザインシステム準拠カラーパレット
+   7系統 × 6トーン
+   ============================================================ */
+:root {
+  /* Blue */
+  --ds-blue-50:   #D9E6FF;
+  --ds-blue-200:  #C5D7FB;
+  --ds-blue-400:  #7096F8;
+  --ds-blue-600:  #3460FB;  /* 3:1 against white */
+  --ds-blue-900:  #0017C1;  /* 4.5:1 against white */
+  --ds-blue-1200: #000060;
+
+  /* Light Blue */
+  --ds-lightblue-50:   #F0F9FF;
+  --ds-lightblue-200:  #C0E4FF;
+  --ds-lightblue-400:  #57B8FF;
+  --ds-lightblue-600:  #008BF2;
+  --ds-lightblue-900:  #0055AD;
+  --ds-lightblue-1200: #00234B;
+
+  /* Cyan */
+  --ds-cyan-50:   #E9F7F9;
+  --ds-cyan-200:  #99F2FF;
+  --ds-cyan-400:  #2BC8E4;
+  --ds-cyan-600:  #00A3BF;
+  --ds-cyan-900:  #006F83;
+  --ds-cyan-1200: #003741;
+
+  /* Green */
+  --ds-green-50:   #E6F5EC;
+  --ds-green-200:  #9BD4B5;
+  --ds-green-400:  #51B883;
+  --ds-green-600:  #259D63;
+  --ds-green-900:  #115A36;
+  --ds-green-1200: #032213;
+
+  /* Orange */
+  --ds-orange-50:   #FFEEE2;
+  --ds-orange-200:  #FFC199;
+  --ds-orange-400:  #FF8D44;
+  --ds-orange-600:  #FB5B01;
+  --ds-orange-900:  #AC3E00;
+  --ds-orange-1200: #541E00;
+
+  /* Red */
+  --ds-red-50:   #FDEEEE;
+  --ds-red-200:  #FFBBBB;
+  --ds-red-400:  #FF7171;
+  --ds-red-600:  #FE3939;
+  --ds-red-900:  #CE0000;
+  --ds-red-1200: #620000;
+
+  /* Solid Gray */
+  --ds-gray-50:  #F2F2F2;
+  --ds-gray-200: #CCCCCC;
+  --ds-gray-400: #999999;
+  --ds-gray-536: #767676;
+  --ds-gray-700: #4D4D4D;
+  --ds-gray-900: #1A1A1A;
+
+  /* ========================================
+     セマンティックカラー（Blue キーカラー時）
+     ======================================== */
+  --color-text:        #000000;
+  --color-text-white:  #FFFFFF;
+  --color-label:       #626264;
+  --color-link:        var(--ds-blue-900);
+  --color-highlight:   var(--ds-blue-900);
+
+  --color-bg-standard: #F8F8FB;
+  --color-bg-control:  #F1F1F4;
+  --color-bg-card:     #FFFFFF;
+
+  --color-chart-primary:   var(--ds-blue-1200);
+  --color-chart-secondary: #A58000;  /* Yellow 800 */
+
+  --color-positive: var(--ds-blue-600);
+  --color-negative: var(--ds-red-600);
+  --color-neutral:  #333333;
+  --color-success:  #197A4B;
+  --color-error:    #CE0000;
+
+  /* チャート系列カラー（7色まで） */
+  --series-1: var(--ds-blue-900);
+  --series-2: var(--ds-blue-600);
+  --series-3: var(--ds-blue-400);
+  --series-4: var(--ds-gray-700);
+  --series-5: var(--ds-orange-600);
+  --series-6: var(--ds-cyan-600);
+  --series-7: var(--ds-green-600);
+}
+
+/* ========================================
+   ベーススタイル
+   ======================================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family:
+    'Noto Sans JP',
+    -apple-system, BlinkMacSystemFont,
+    'Hiragino Sans', 'Yu Gothic UI',
+    'Meiryo', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg-standard);
+  /* 数字を等幅にしてダッシュボード品質を上げる */
+  font-feature-settings: "tnum" 1, "palt" 1;
+}
+
+/* 16:9・6分割グリッド（横6×縦6） */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: auto repeat(5, minmax(140px, 1fr));
+  gap: 16px;
+  padding: 24px;
+  max-width: 1920px;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* タイトル行 */
+.dashboard-title {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 8px 12px;
+  border-bottom: 1px solid var(--ds-gray-200);
+}
+.dashboard-title h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+.dashboard-title .meta {
+  font-size: 12px;
+  color: var(--color-label);
+}
+
+/* カード */
+.card {
+  background: var(--color-bg-card);
+  border-radius: 8px;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  /* 装飾は最小限。シャドウは置かない */
+  border: 1px solid var(--ds-gray-200);
+}
+
+.card-title {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-label);
+  margin: 0 0 8px;
+}
+
+/* 指標（KPI 数値） */
+.kpi-value {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
+  margin: 4px 0;
+}
+.kpi-unit {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-label);
+  margin-left: 4px;
+}
+.kpi-delta {
+  font-size: 13px;
+  font-weight: 500;
+}
+.kpi-delta.positive { color: var(--color-positive); }
+.kpi-delta.negative { color: var(--color-negative); }
+.kpi-delta.neutral  { color: var(--color-neutral); }
+
+/* チャート領域 */
+.chart {
+  flex: 1;
+  min-height: 120px;
+  width: 100%;
+}
+
+/* グリッドスパン用ユーティリティ */
+.col-1 { grid-column: span 1; } .col-2 { grid-column: span 2; }
+.col-3 { grid-column: span 3; } .col-4 { grid-column: span 4; }
+.col-5 { grid-column: span 5; } .col-6 { grid-column: span 6; }
+.row-1 { grid-row: span 1; } .row-2 { grid-row: span 2; }
+.row-3 { grid-row: span 3; } .row-4 { grid-row: span 4; }
+
+/* フォーカス可視化（アクセシビリティ） */
+:focus-visible {
+  outline: 2px solid var(--ds-blue-900);
+  outline-offset: 2px;
+}

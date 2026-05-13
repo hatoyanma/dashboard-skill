@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ダッシュボード</title>
+
+  <!-- Noto Sans JP（デジタル庁デザインシステム準拠） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- カラーパレット・レイアウト -->
+  <link rel="stylesheet" href="palette.css">
+
+  <!-- ECharts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+</head>
+<body>
+  <main class="dashboard-grid" role="main" aria-label="ダッシュボード">
+
+    <!-- ============================
+         タイトル行
+         ============================ -->
+    <div class="dashboard-title">
+      <h1>ダッシュボードのタイトル</h1>
+      <span class="meta" id="meta-info">最終更新：2026-03-31 09:00</span>
+    </div>
+
+    <!-- ============================
+         左上：最も重要な指標（KPI）
+         視線フローの起点
+         ============================ -->
+    <section class="card col-2 row-1" aria-labelledby="kpi1-title">
+      <h2 class="card-title" id="kpi1-title">総売上（累計）</h2>
+      <div class="kpi-value">
+        ¥10,000,000<span class="kpi-unit"></span>
+      </div>
+      <div class="kpi-delta positive" aria-label="前月比プラス12パーセント">
+        ▲ 前月比 +12.0%
+      </div>
+    </section>
+
+    <section class="card col-2 row-1" aria-labelledby="kpi2-title">
+      <h2 class="card-title" id="kpi2-title">新規顧客数（当月）</h2>
+      <div class="kpi-value">
+        1,284<span class="kpi-unit">件</span>
+      </div>
+      <div class="kpi-delta negative" aria-label="前月比マイナス3パーセント">
+        ▼ 前月比 -3.0%
+      </div>
+    </section>
+
+    <section class="card col-2 row-1" aria-labelledby="kpi3-title">
+      <h2 class="card-title" id="kpi3-title">目標達成率</h2>
+      <div class="kpi-value">
+        87<span class="kpi-unit">%</span>
+      </div>
+      <div class="kpi-delta neutral">
+        ─ 目標: 100%
+      </div>
+    </section>
+
+    <!-- ============================
+         中段：時系列グラフ（推移）
+         ============================ -->
+    <section class="card col-4 row-2" aria-labelledby="trend-title">
+      <h2 class="card-title" id="trend-title">売上の時間変化（月次推移）</h2>
+      <div id="chart-trend" class="chart" aria-label="2024年4月から2025年3月までの月次売上推移グラフ"></div>
+    </section>
+
+    <!-- ============================
+         構成比（円・限定的に使用）
+         ============================ -->
+    <section class="card col-2 row-2" aria-labelledby="pie-title">
+      <h2 class="card-title" id="pie-title">カテゴリ別構成比</h2>
+      <div id="chart-pie" class="chart" aria-label="カテゴリ別の売上構成比。分類1が60%、分類2が30%、分類3が10%。"></div>
+    </section>
+
+    <!-- ============================
+         分類比較（棒グラフ・原点 0）
+         ============================ -->
+    <section class="card col-3 row-2" aria-labelledby="bar-title">
+      <h2 class="card-title" id="bar-title">地域別売上（数量順）</h2>
+      <div id="chart-bar" class="chart" aria-label="地域別の売上を数量の大小順で示す棒グラフ"></div>
+    </section>
+
+    <!-- ============================
+         右下：詳細データ表
+         ============================ -->
+    <section class="card col-3 row-2" aria-labelledby="table-title">
+      <h2 class="card-title" id="table-title">部門別実績一覧</h2>
+      <div style="overflow:auto;flex:1">
+        <table style="width:100%;border-collapse:collapse;font-size:12px">
+          <thead>
+            <tr style="text-align:left;border-bottom:1px solid var(--ds-gray-200);color:var(--color-label)">
+              <th style="padding:6px 8px">部門</th>
+              <th style="padding:6px 8px;text-align:right">売上</th>
+              <th style="padding:6px 8px;text-align:right">前月比</th>
+            </tr>
+          </thead>
+          <tbody id="table-body">
+            <!-- JSで挿入 -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============================
+       JavaScript：ECharts初期化
+       ============================ -->
+  <script>
+    // ECharts テーマ読み込み（インライン）
+    fetch('echarts-theme.json')
+      .then(r => r.json())
+      .then(theme => {
+        echarts.registerTheme('ds', theme);
+        initCharts('ds');
+      })
+      .catch(() => initCharts());  // テーマ取得失敗時もデフォルトで描画
+
+    function initCharts(themeName) {
+      const blue900  = '#0017C1';
+      const blue600  = '#3460FB';
+      const blue400  = '#7096F8';
+      const gray400  = '#999999';
+      const gray700  = '#4D4D4D';
+
+      // ---------- 折れ線（時系列） ----------
+      const trend = echarts.init(document.getElementById('chart-trend'), themeName);
+      trend.setOption({
+        tooltip: { trigger: 'axis' },
+        legend: {
+          data: ['実績値', '目標値'],
+          right: 0,
+          top: 0
+        },
+        xAxis: {
+          type: 'category',
+          data: ['4月','5月','6月','7月','8月','9月','10月','11月','12月','1月','2月','3月']
+        },
+        yAxis: {
+          type: 'value',
+          min: 0,  // 原点は 0
+          axisLabel: { formatter: v => v.toLocaleString() }
+        },
+        series: [
+          {
+            name: '実績値',
+            type: 'line',
+            data: [820, 932, 901, 934, 1290, 1330, 1320, 1450, 1620, 1500, 1380, 1480],
+            color: blue900,
+            symbol: 'circle',
+            symbolSize: 7,
+            lineStyle: { width: 2.5 }
+          },
+          {
+            name: '目標値',
+            type: 'line',
+            data: [1000, 1050, 1100, 1150, 1200, 1250, 1300, 1350, 1400, 1450, 1500, 1550],
+            color: gray400,
+            symbol: 'rect',  // 形を変えて色覚多様性対応
+            symbolSize: 6,
+            lineStyle: { width: 1.5, type: 'dashed' }
+          }
+        ]
+      });
+
+      // ---------- 円グラフ（構成比） ----------
+      const pie = echarts.init(document.getElementById('chart-pie'), themeName);
+      pie.setOption({
+        tooltip: {
+          trigger: 'item',
+          formatter: '{b}: {c} ({d}%)'
+        },
+        legend: {
+          orient: 'vertical',
+          right: 0,
+          top: 'middle',
+          icon: 'circle'
+        },
+        series: [{
+          type: 'pie',
+          radius: ['45%', '70%'],  // ドーナッツで中心に総量を書ける
+          center: ['38%', '50%'],
+          avoidLabelOverlap: true,
+          itemStyle: { borderColor: '#fff', borderWidth: 2 },
+          label: {
+            show: true,
+            formatter: '{d}%',
+            fontSize: 11
+          },
+          data: [
+            { value: 60, name: '分類1', itemStyle: { color: blue900 } },
+            { value: 30, name: '分類2', itemStyle: { color: blue600 } },
+            { value: 10, name: '分類3', itemStyle: { color: blue400 } }
+          ]
+        }]
+      });
+
+      // ---------- 棒グラフ（数量の大小順） ----------
+      const bar = echarts.init(document.getElementById('chart-bar'), themeName);
+      const regions = [
+        { name: '東京都',   value: 2800 },
+        { name: '大阪府',   value: 2100 },
+        { name: '愛知県',   value: 1700 },
+        { name: '福岡県',   value: 1450 },
+        { name: '北海道',   value: 1200 },
+        { name: '神奈川県', value: 1050 },
+        { name: '兵庫県',   value: 880 }
+      ];
+      // 注目すべきトップ3を強調、それ以外はグレー化
+      bar.setOption({
+        tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+        grid: { left: '15%', right: '5%', top: '5%', bottom: '5%' },
+        xAxis: {
+          type: 'value',
+          min: 0,  // 原点は 0
+          axisLabel: { formatter: v => v.toLocaleString() }
+        },
+        yAxis: {
+          type: 'category',
+          data: regions.map(r => r.name).reverse()  // 上から大きい順
+        },
+        series: [{
+          type: 'bar',
+          data: regions.map((r, i) => ({
+            value: r.value,
+            itemStyle: { color: i < 3 ? blue600 : gray400 }
+          })).reverse(),
+          label: {
+            show: true,
+            position: 'right',
+            formatter: ({value}) => value.toLocaleString(),
+            fontSize: 11,
+            color: gray700
+          }
+        }]
+      });
+
+      // ---------- 表データ ----------
+      const tableData = [
+        { name: '営業1部',  sales: '¥4,200,000', delta: '+8.5%',  positive: true },
+        { name: '営業2部',  sales: '¥3,500,000', delta: '+2.1%',  positive: true },
+        { name: '営業3部',  sales: '¥1,800,000', delta: '-5.0%',  positive: false },
+        { name: 'EC部門',   sales: '¥1,200,000', delta: '+22.0%', positive: true },
+        { name: '海外営業', sales: '¥800,000',   delta: '-1.2%',  positive: false }
+      ];
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = tableData.map(row => `
+        <tr style="border-bottom:1px solid var(--ds-gray-50)">
+          <td style="padding:8px">${row.name}</td>
+          <td style="padding:8px;text-align:right">${row.sales}</td>
+          <td style="padding:8px;text-align:right;color:${row.positive ? 'var(--color-positive)' : 'var(--color-negative)'}">
+            ${row.positive ? '▲' : '▼'} ${row.delta}
+          </td>
+        </tr>
+      `).join('');
+
+      // リサイズ対応
+      window.addEventListener('resize', () => {
+        trend.resize();
+        pie.resize();
+        bar.resize();
+      });
+    }
+  </script>
+</body>
+</html>

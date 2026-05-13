@@ -1,0 +1,84 @@
+{
+  "color": [
+    "#0017C1",
+    "#3460FB",
+    "#7096F8",
+    "#4D4D4D",
+    "#FB5B01",
+    "#00A3BF",
+    "#259D63"
+  ],
+  "backgroundColor": "transparent",
+  "textStyle": {
+    "fontFamily": "'Noto Sans JP', -apple-system, 'Hiragino Sans', 'Yu Gothic UI', sans-serif",
+    "color": "#1A1A1A"
+  },
+  "title": {
+    "textStyle": {
+      "color": "#1A1A1A",
+      "fontSize": 14,
+      "fontWeight": 500
+    },
+    "subtextStyle": {
+      "color": "#626264",
+      "fontSize": 12
+    }
+  },
+  "line": {
+    "itemStyle": { "borderWidth": 2 },
+    "lineStyle": { "width": 2 },
+    "symbolSize": 6,
+    "symbol": "circle",
+    "smooth": false
+  },
+  "bar": {
+    "itemStyle": {
+      "barBorderRadius": [2, 2, 0, 0]
+    }
+  },
+  "pie": {
+    "itemStyle": {
+      "borderWidth": 1,
+      "borderColor": "#FFFFFF"
+    }
+  },
+  "categoryAxis": {
+    "axisLine": { "show": true, "lineStyle": { "color": "#CCCCCC" } },
+    "axisTick": { "show": false },
+    "axisLabel": { "color": "#626264", "fontSize": 11 },
+    "splitLine": { "show": false }
+  },
+  "valueAxis": {
+    "axisLine": { "show": false },
+    "axisTick": { "show": false },
+    "axisLabel": { "color": "#626264", "fontSize": 11 },
+    "splitLine": {
+      "show": true,
+      "lineStyle": { "color": "#F2F2F2", "type": "solid" }
+    }
+  },
+  "legend": {
+    "textStyle": { "color": "#1A1A1A", "fontSize": 12 },
+    "itemWidth": 10,
+    "itemHeight": 10,
+    "icon": "circle"
+  },
+  "tooltip": {
+    "backgroundColor": "#FFFFFF",
+    "borderColor": "#CCCCCC",
+    "borderWidth": 1,
+    "textStyle": { "color": "#1A1A1A", "fontSize": 12 },
+    "extraCssText": "box-shadow: 0 2px 8px rgba(0,0,0,0.08); border-radius: 4px;"
+  },
+  "grid": {
+    "left": "8%",
+    "right": "5%",
+    "top": "10%",
+    "bottom": "12%",
+    "containLabel": true
+  },
+  "aria": {
+    "enabled": true,
+    "decal": { "show": true }
+  }
+}

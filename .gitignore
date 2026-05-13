@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Editor/OS
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs/temp
+*.log
+*.tmp
+.cache/
+
+# 大きな原典 PDF はリポジトリに含めない（README からリンクのみ）
+*.pdf
+
+# レビュー結果の保存先（review_dashboard.py --save の出力）
+review-result-*.json
+
+# ローカル試作物
+sandbox/
+.scratch/
