@@ -24,11 +24,11 @@
 
 ```bash
 # 個人グローバル（推奨：すべてのプロジェクトで有効）
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/dashboard-skill.git \
+git clone https://github.com/hatoyanma/dashboard-skill.git \
   ~/.claude/skills/dashboard
 
 # プロジェクト単位で有効化したい場合
-git clone https://github.com/<YOUR_GITHUB_USERNAME>/dashboard-skill.git \
+git clone https://github.com/hatoyanma/dashboard-skill.git \
   ./.claude/skills/dashboard
 ```
 
